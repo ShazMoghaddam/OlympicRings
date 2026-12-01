@@ -4,6 +4,10 @@ All notable changes to this project are listed here. Versions are dated by month
 
 ## Unreleased
 
+- bezel-charts is now pinned to exactly 1.12.0 instead of a minimum version. The checks redraw every chart
+  and compare it byte for byte, so a new Bezel Charts release could fail them on unrelated pull requests.
+  Future upgrades come as a Dependabot pull request, with the charts redrawn on that branch before merging
+- Charts redrawn with Bezel Charts 1.12.0. The numbers are unchanged; only small drawing details differ
 - **A film of the story.** A 2½-minute narrated film of the Summer Games, made with Bezel Film, in `film/`,
   with a preview at the top of the README
 - Notes on the charts now use plain years, now that bezel-charts 1.0.1 reads them as labels
