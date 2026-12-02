@@ -1,0 +1,31 @@
+{
+  "options": {
+    "color": [
+      "#0081C8",
+      "#EE334E",
+      "#FCB131",
+      "#00A651",
+      "#1F2328"
+    ],
+    "heading": "Where 30 Summer Games were held",
+    "labels": [
+      "Europe",
+      "Americas",
+      "Asia",
+      "Oceania",
+      "Africa"
+    ],
+    "max": 30,
+    "suffix": " Games",
+    "theme": "light",
+    "values": [
+      17,
+      7,
+      4,
+      2,
+      0
+    ]
+  },
+  "spec": "bezel-charts/1",
+  "type": "ring"
+}

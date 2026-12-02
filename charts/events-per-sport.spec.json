@@ -1,0 +1,42 @@
+{
+  "options": {
+    "color": "#00A651",
+    "heading": "Medal events held per sport, 1896 to 2020",
+    "horizontal": true,
+    "labels": [
+      "Athletics",
+      "Aquatics",
+      "Wrestling",
+      "Gymnastics",
+      "Cycling",
+      "Shooting",
+      "Rowing",
+      "Boxing",
+      "Canoeing",
+      "Fencing",
+      "Weightlifting",
+      "Sailing"
+    ],
+    "showValues": true,
+    "theme": "light",
+    "values": [
+      [
+        1048,
+        804,
+        428,
+        360,
+        290,
+        288,
+        267,
+        267,
+        256,
+        242,
+        226,
+        182
+      ]
+    ],
+    "width": 760
+  },
+  "spec": "bezel-charts/1",
+  "type": "bars"
+}

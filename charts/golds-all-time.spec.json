@@ -1,0 +1,38 @@
+{
+  "options": {
+    "color": "#D4A017",
+    "heading": "Most Summer golds of all time",
+    "horizontal": true,
+    "labels": [
+      "United States",
+      "Soviet Union",
+      "China",
+      "Great Britain",
+      "France",
+      "Italy",
+      "Germany",
+      "Japan",
+      "Hungary",
+      "Australia"
+    ],
+    "showValues": true,
+    "theme": "light",
+    "values": [
+      [
+        1105,
+        395,
+        303,
+        298,
+        239,
+        229,
+        213,
+        189,
+        187,
+        182
+      ]
+    ],
+    "width": 760
+  },
+  "spec": "bezel-charts/1",
+  "type": "bars"
+}

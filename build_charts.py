@@ -45,35 +45,34 @@ def tiles(games: pd.DataFrame) -> None:
     ):
         bc.spark(games, x="year", y=column, heading=heading, color=colour, width=270, compact=column == "athletes",
                  **LIGHT).save(
-            CHARTS / f"{name}.svg"
-        )
+            CHARTS / f"{name}.svg", spec=True)
 
 
 def athletes(games: pd.DataFrame) -> None:
     table = games.rename(columns={"men": "Men", "women": "Women"})
     bc.line(table, x="year", y=["Men", "Women"], heading="Athletes at each Summer Games", compact=True,
-            color=[BLUE, RED], width=WIDE, straight=True, notes={"2024": "Almost level"}, **LIGHT).save(CHARTS / "athletes-over-time.svg")
+            color=[BLUE, RED], width=WIDE, straight=True, notes={"2024": "Almost level"}, **LIGHT).save(CHARTS / "athletes-over-time.svg", spec=True)
 
 
 def nations(games: pd.DataFrame) -> None:
     bc.line(games, x="year", y="nations", heading="Nations at each Summer Games", color=BLUE, width=WIDE,
-            straight=True, notes={"1980": "Boycotts", "1996": "Every nation"}, **LIGHT).save(CHARTS / "nations-over-time.svg")
+            straight=True, notes={"1980": "Boycotts", "1996": "Every nation"}, **LIGHT).save(CHARTS / "nations-over-time.svg", spec=True)
 
 
 def nations_vs_athletes(games: pd.DataFrame) -> None:
     table = games.assign(Nations=games["nations"], Athletes=games["athletes"])
     bc.scatter(table, x="Nations", y="Athletes", label="year", trend=True, heading="More nations, more athletes",
                color=RED, width=WIDE, notes={"1980": "1980"},
-               **LIGHT).save(CHARTS / "nations-vs-athletes.svg")
+               **LIGHT).save(CHARTS / "nations-vs-athletes.svg", spec=True)
 
 
 def hosts(games: pd.DataFrame) -> None:
     continents = games["continent"].value_counts()
     rings = {name: int(continents.get(name, 0)) for name in ("Europe", "Americas", "Asia", "Oceania", "Africa")}
     bc.ring(rings, max=len(games), heading=f"Where {len(games)} Summer Games were held", suffix=" Games",
-            color=[BLUE, RED, YELLOW, GREEN, BLACK], **LIGHT).save(CHARTS / "hosts-by-continent.svg")
+            color=[BLUE, RED, YELLOW, GREEN, BLACK], **LIGHT).save(CHARTS / "hosts-by-continent.svg", spec=True)
     bc.donut(games["host_country"].value_counts(), heading="Summer Games by host country", center_label="Games",
-             **LIGHT).save(CHARTS / "hosts-by-country.svg")
+             **LIGHT).save(CHARTS / "hosts-by-country.svg", spec=True)
 
 
 def calendar(games: pd.DataFrame) -> None:
@@ -89,6 +88,8 @@ def calendar(games: pd.DataFrame) -> None:
     # The squares stand for dates across many years, so weekday labels and a total of Games-days would mislead.
     svg = re.sub(r"<text[^>]*>(Mon|Wed|Fri|[\d,]+ Games in 366 days)</text>", "", str(chart))
     (CHARTS / "games-calendar.svg").write_text(svg, encoding="utf-8")
+    # Its data snapshot too. The labels removed above are drawing, not data, so the snapshot is the chart as asked for.
+    (CHARTS / "games-calendar.spec.json").write_text(chart.spec, encoding="utf-8")
 
 
 def schedule(games: pd.DataFrame) -> None:
@@ -97,35 +98,35 @@ def schedule(games: pd.DataFrame) -> None:
                  "Cancelled by war": int((all_games["status"] == "cancelled").sum()),
                  "Awarded": int((all_games["status"] == "awarded").sum())},
                 heading="The 35 Olympiads from 1896 to 2032", color=[BLUE, BLACK, YELLOW], width=WIDE,
-                **LIGHT).save(CHARTS / "olympiads.svg")
+                **LIGHT).save(CHARTS / "olympiads.svg", spec=True)
 
 
 def women(games: pd.DataFrame) -> None:
     latest = games.iloc[-1]
     share = round(100 * latest["women"] / latest["athletes"], 1)
     bc.gauge(share, label="Women", heading=f"Women at {latest['city']} {latest['year']}", suffix="%", decimals=1,
-             goal=50, color=RED, **LIGHT).save(CHARTS / "women-paris.svg")
+             goal=50, color=RED, **LIGHT).save(CHARTS / "women-paris.svg", spec=True)
 
 
 def medals() -> None:
     table = pd.read_csv(DATA / "medals_all_time.csv")
     top = table.nlargest(15, "total")
     bc.bars(top, x="team", y="total", horizontal=True, heading="Most Summer medals of all time", show_values=True,
-            color=BLUE, width=WIDE, **LIGHT).save(CHARTS / "medals-all-time.svg")
+            color=BLUE, width=WIDE, **LIGHT).save(CHARTS / "medals-all-time.svg", spec=True)
     podium = table.nlargest(8, "total").rename(columns={"gold": "Gold", "silver": "Silver", "bronze": "Bronze"})
     bc.bars(podium, x="noc", y=["Gold", "Silver", "Bronze"], heading="Gold, silver and bronze, top eight nations",
-            color=MEDALS, width=WIDE, compact=True, show_values=True, **LIGHT).save(CHARTS / "medals-by-colour.svg")
+            color=MEDALS, width=WIDE, compact=True, show_values=True, **LIGHT).save(CHARTS / "medals-by-colour.svg", spec=True)
     golds = table.nlargest(10, "gold")
     bc.bars(golds, x="team", y="gold", horizontal=True, heading="Most Summer golds of all time", show_values=True,
-            color=MEDALS[0], width=WIDE, **LIGHT).save(CHARTS / "golds-all-time.svg")
+            color=MEDALS[0], width=WIDE, **LIGHT).save(CHARTS / "golds-all-time.svg", spec=True)
 
 
 def sports(games: pd.DataFrame) -> None:
     bc.bars(games, x="year", y="sports", heading="Sports at each Summer Games", color=GREEN, width=WIDE,
-            **LIGHT).save(CHARTS / "sports-per-games.svg")
+            **LIGHT).save(CHARTS / "sports-per-games.svg", spec=True)
     events = pd.read_csv(DATA / "sport_events.csv").nlargest(12, "medal_events")
     bc.bars(events, x="sport", y="medal_events", horizontal=True, heading="Medal events held per sport, 1896 to 2020",
-            show_values=True, color=GREEN, width=WIDE, **LIGHT).save(CHARTS / "events-per-sport.svg")
+            show_values=True, color=GREEN, width=WIDE, **LIGHT).save(CHARTS / "events-per-sport.svg", spec=True)
 
 
 def timeline(games: pd.DataFrame) -> None:

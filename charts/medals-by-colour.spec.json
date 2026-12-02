@@ -1,0 +1,63 @@
+{
+  "options": {
+    "color": [
+      "#D4A017",
+      "#A8A9AD",
+      "#B0703C"
+    ],
+    "compact": true,
+    "heading": "Gold, silver and bronze, top eight nations",
+    "labels": [
+      "USA",
+      "URS",
+      "GBR",
+      "FRA",
+      "CHN",
+      "GER",
+      "ITA",
+      "AUS"
+    ],
+    "series": [
+      "Gold",
+      "Silver",
+      "Bronze"
+    ],
+    "showValues": true,
+    "theme": "light",
+    "values": [
+      [
+        1105,
+        395,
+        298,
+        239,
+        303,
+        213,
+        229,
+        182
+      ],
+      [
+        879,
+        319,
+        339,
+        278,
+        226,
+        220,
+        201,
+        192
+      ],
+      [
+        781,
+        296,
+        343,
+        299,
+        198,
+        255,
+        228,
+        226
+      ]
+    ],
+    "width": 760
+  },
+  "spec": "bezel-charts/1",
+  "type": "bars"
+}

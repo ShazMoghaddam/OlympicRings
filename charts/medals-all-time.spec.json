@@ -1,0 +1,48 @@
+{
+  "options": {
+    "color": "#0081C8",
+    "heading": "Most Summer medals of all time",
+    "horizontal": true,
+    "labels": [
+      "United States",
+      "Soviet Union",
+      "Great Britain",
+      "France",
+      "China",
+      "Germany",
+      "Italy",
+      "Australia",
+      "Japan",
+      "Hungary",
+      "Sweden",
+      "Russia",
+      "East Germany",
+      "Netherlands",
+      "Canada"
+    ],
+    "showValues": true,
+    "theme": "light",
+    "values": [
+      [
+        2765,
+        1010,
+        980,
+        816,
+        727,
+        688,
+        658,
+        600,
+        542,
+        530,
+        514,
+        422,
+        409,
+        356,
+        353
+      ]
+    ],
+    "width": 760
+  },
+  "spec": "bezel-charts/1",
+  "type": "bars"
+}
