@@ -1,0 +1,51 @@
+{
+  "options": {
+    "centerLabel": "Games",
+    "heading": "Summer Games by host country",
+    "labels": [
+      "United States",
+      "France",
+      "Great Britain",
+      "Greece",
+      "Germany",
+      "Australia",
+      "Japan",
+      "Sweden",
+      "Belgium",
+      "Netherlands",
+      "Finland",
+      "Italy",
+      "Mexico",
+      "Canada",
+      "Soviet Union",
+      "South Korea",
+      "Spain",
+      "China",
+      "Brazil"
+    ],
+    "theme": "light",
+    "values": [
+      4,
+      3,
+      3,
+      2,
+      2,
+      2,
+      2,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "spec": "bezel-charts/1",
+  "type": "donut"
+}

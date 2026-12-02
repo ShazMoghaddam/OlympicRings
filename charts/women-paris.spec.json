@@ -1,0 +1,18 @@
+{
+  "options": {
+    "color": "#EE334E",
+    "decimals": 1,
+    "goal": 50,
+    "heading": "Women at Paris 2024",
+    "labels": [
+      "Women"
+    ],
+    "suffix": "%",
+    "theme": "light",
+    "values": [
+      49
+    ]
+  },
+  "spec": "bezel-charts/1",
+  "type": "gauge"
+}

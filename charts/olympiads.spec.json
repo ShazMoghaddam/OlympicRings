@@ -1,0 +1,24 @@
+{
+  "options": {
+    "color": [
+      "#0081C8",
+      "#1F2328",
+      "#FCB131"
+    ],
+    "heading": "The 35 Olympiads from 1896 to 2032",
+    "labels": [
+      "Held",
+      "Cancelled by war",
+      "Awarded"
+    ],
+    "theme": "light",
+    "values": [
+      30,
+      3,
+      2
+    ],
+    "width": 760
+  },
+  "spec": "bezel-charts/1",
+  "type": "progress"
+}
