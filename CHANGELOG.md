@@ -11,6 +11,14 @@ All notable changes to this project are listed here. Versions are dated by month
 - **A film of the story.** A 2½-minute narrated film of the Summer Games, made with Bezel Film, in `film/`,
   with a preview at the top of the README
 - Notes on the charts now use plain years, now that bezel-charts 1.0.1 reads them as labels
+- New Redraw charts workflow: on Dependabot's pull requests it redraws the charts, commits them to the same
+  pull request and runs the checks again. It stops without committing if anything other than the charts
+  changes. It uses the shared workflow from Bezel Charts 1.12.1, so a fix there reaches every project
+- Dependabot now gives bezel-charts a pull request of its own, checked monthly, and groups the other packages
+  and the GitHub Actions
+- The checks can be run by hand from the Actions tab
+- Removed the fixed random seed from the chart scripts. Bezel Charts has drawn the same SVG every time since
+  1.11.0, so it was no longer needed. The charts are unchanged
 
 ## v2026.11 · November 2026
 
