@@ -11,7 +11,6 @@ Charts go into charts/ as SVG files. All but the sports timeline are drawn with 
 from __future__ import annotations
 
 import datetime as dt
-import random
 import re
 from html import escape
 from pathlib import Path
@@ -211,7 +210,6 @@ def update_readme() -> None:
 
 
 def main() -> None:
-    random.seed(1896)  # bezel-charts gives each chart random ids, so this keeps the files the same on every run
     CHARTS.mkdir(exist_ok=True)
     games = load_games()
     tiles(games)
